@@ -274,20 +274,25 @@ ul { list-style: none; }
 
 /* ===== HERO ===== */
 .hero {
-  padding: 130px 0 120px;
   position: relative;
+  padding: 150px 0 130px;
+  color: var(--paper);
+  background:
+    linear-gradient(100deg, rgba(18,17,15,0.94) 0%, rgba(18,17,15,0.80) 42%, rgba(18,17,15,0.48) 100%),
+    url("https://images.unsplash.com/photo-1564936281403-f92f66f89ee0?w=1900&q=80&auto=format&fit=crop") center/cover no-repeat;
 }
-.hero-inner { max-width: 880px; }
+.hero-inner { max-width: 880px; position: relative; z-index: 1; }
 .hero h1 {
   font-family: var(--serif);
   font-weight: 500;
   font-size: clamp(3rem, 8vw, 6rem);
   line-height: 1.0;
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: var(--paper);
 }
-.hero h1 em { font-style: italic; color: var(--accent); }
-.hero .lead { max-width: 480px; font-size: 1.12rem; }
+.hero .label { color: #E8A33D; }
+.hero h1 em { font-style: italic; color: #E8A33D; }
+.hero .lead { max-width: 480px; font-size: 1.12rem; color: rgba(246,243,238,0.82); }
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
@@ -300,7 +305,7 @@ ul { list-style: none; }
   gap: 48px;
   margin-top: 72px;
   padding-top: 36px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-lt);
 }
 .hero-meta .item .k {
   font-family: var(--sans);
@@ -308,14 +313,14 @@ ul { list-style: none; }
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--muted);
+  color: rgba(246,243,238,0.6);
   margin-bottom: 8px;
 }
 .hero-meta .item .v {
   font-family: var(--serif);
   font-size: 1.35rem;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--paper);
 }
 
 /* ===== SECTION CARTE ===== */
@@ -510,21 +515,29 @@ ul { list-style: none; }
   gap: 20px;
 }
 .gal-item {
-  background: var(--paper);
+  background-color: var(--ink);
+  background-size: cover;
+  background-position: center;
   border: 1px solid var(--line);
   aspect-ratio: 4 / 3;
   display: flex;
   align-items: flex-end;
   padding: 22px;
-  transition: background 0.3s var(--ease);
   position: relative;
   overflow: hidden;
+}
+.gal-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18,17,15,0.82) 0%, rgba(18,17,15,0.15) 55%, rgba(18,17,15,0.05) 100%);
+  transition: background 0.35s var(--ease);
 }
 .gal-item .label-g {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 1.15rem;
-  color: var(--muted);
+  font-size: 1.2rem;
+  color: var(--paper);
   position: relative;
   z-index: 1;
 }
@@ -534,9 +547,10 @@ ul { list-style: none; }
   font-family: var(--sans);
   font-size: 0.7rem;
   letter-spacing: 0.2em;
-  color: var(--muted);
+  color: rgba(246,243,238,0.85);
+  z-index: 1;
 }
-.gal-item:hover { background: #fff; }
+.gal-item:hover::after { background: linear-gradient(to top, rgba(18,17,15,0.6) 0%, rgba(18,17,15,0.05) 60%, rgba(18,17,15,0) 100%); }
 .galerie-cta { text-align: center; margin-top: 48px; }
 
 /* ===== SECTION AVIS ===== */
@@ -731,7 +745,7 @@ ul { list-style: none; }
     <p class="lead reveal">Pizzas, pâtes et desserts maison, cuits au four à bois. Une table de quartier, simple et généreuse — à emporter, sur commande téléphonique, du lundi au samedi.</p>
     <div class="hero-ctas reveal">
       <a href="tel:0426880499" class="btn btn-solid" aria-label="Appeler le 04 26 88 04 99">Appeler — 04 26 88 04 99</a>
-      <a href="#menu" class="btn">Voir la carte</a>
+      <a href="#menu" class="btn btn-light">Voir la carte</a>
     </div>
     <div class="hero-meta reveal">
       <div class="item"><div class="k">Cuisson</div><div class="v">Four à bois</div></div>
@@ -869,12 +883,12 @@ ul { list-style: none; }
       <h2 class="h-title reveal">Un coin de chez nous</h2>
     </div>
     <div class="galerie-grid">
-      <div class="gal-item reveal"><span class="idx">01</span><span class="label-g">Notre pizza signature</span></div>
-      <div class="gal-item reveal"><span class="idx">02</span><span class="label-g">Le four à bois</span></div>
-      <div class="gal-item reveal"><span class="idx">03</span><span class="label-g">Nos pâtes maison</span></div>
-      <div class="gal-item reveal"><span class="idx">04</span><span class="label-g">La salle Happy Pizz'</span></div>
-      <div class="gal-item reveal"><span class="idx">05</span><span class="label-g">Nos desserts</span></div>
-      <div class="gal-item reveal"><span class="idx">06</span><span class="label-g">L'équipe en cuisine</span></div>
+      <div class="gal-item reveal" style="background-image:url('https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=800&q=80&auto=format&fit=crop')"><span class="idx">01</span><span class="label-g">Notre pizza signature</span></div>
+      <div class="gal-item reveal" style="background-image:url('https://images.unsplash.com/photo-1561350111-7daa4f284bc6?w=800&q=80&auto=format&fit=crop')"><span class="idx">02</span><span class="label-g">Le four à bois</span></div>
+      <div class="gal-item reveal" style="background-image:url('https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&q=80&auto=format&fit=crop')"><span class="idx">03</span><span class="label-g">Nos pâtes maison</span></div>
+      <div class="gal-item reveal" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80&auto=format&fit=crop')"><span class="idx">04</span><span class="label-g">La salle Happy Pizz'</span></div>
+      <div class="gal-item reveal" style="background-image:url('https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800&q=80&auto=format&fit=crop')"><span class="idx">05</span><span class="label-g">Nos desserts</span></div>
+      <div class="gal-item reveal" style="background-image:url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80&auto=format&fit=crop')"><span class="idx">06</span><span class="label-g">L'équipe en cuisine</span></div>
     </div>
     <div class="galerie-cta reveal">
       <a href="https://www.instagram.com/happy.pizz" target="_blank" rel="noopener" class="link-underline" aria-label="Voir plus de photos sur Instagram">Voir plus de photos sur Instagram</a>
